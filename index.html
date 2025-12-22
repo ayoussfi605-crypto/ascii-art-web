@@ -27,36 +27,56 @@
             width: 500px;
         }
         .bim{
-            height: 300px;
-            width: 100%;
+            all: unset;
+            padding: 12px;
+            resize: none;
+            height: 300px;   
+            width: 96%;
             background-color: rgb(243, 232, 232);
+            border-radius: 5px;
+            box-shadow: 0 6px 21px 0 rgba(255, 255, 255, 0), 0 5px 20px 0 rgba(255, 255, 255, 0.19);       
+
         }
         .buton{
             display: flex;
             justify-content: space-between;
-            color: rgb(158, 244, 255);
+            color: rgb(144, 239, 252);
             margin-top: 10px;
         }
-        .shadow-button {
-            display: flex;
+        .shadow-button{
+            all:unset;
+             display: flex;
             justify-content: center;
             text-align: center;
             background-color: #07ebeb;
-            border: ghostwhite;
             padding: 15px 32px;
             font-size: 16px;
             cursor: pointer;
             margin-top: 20px;
-            box-shadow: 0 6px 21px 0 rgba(0,0,0,0.2), 0 5px 20px 0 rgba(0,0,0,0.19);        }
+            box-shadow: 0 6px 21;       
+            transition : all 1s;
+            border-radius: 20px;
+        }
+        .shadow-button:hover{
+            background-color:transparent;
+                border: #07ebeb 2px solid;
+                color: white;
+                scale: 1.1;
+        }
         .carre{
             background-color: #203241;
             padding: 30px;
-            box-shadow: 0 6px 21px 0 rgba(0,0,0,0.2), 0 5px 20px 0 rgba(0,0,0,0.19);        }
+            border-radius: 20px;
+            box-shadow: 0 6px 21px 0 rgba(0,0,0,0.2), 0 5px 20px 0 rgba(0,0,0,0.19);       
+        }
         pre{
             background-color: rgba(17, 178, 253, 0.151);
-            padding: 15px;
+            padding: 15px;        
             margin-top: 20px;
             min-height: 100px;
+            border-radius: 20px;
+            box-shadow: 0 6px 21px 0 rgba(0,0,0,0.2), 0 5px 20px 0 rgba(0,0,0,0.19);       
+
         }
         .footer{
             box-shadow: 0 6px 21px 0 rgba(0,0,0,0.2), 0 5px 20px 0 rgba(0,0,0,0.19);
@@ -67,16 +87,14 @@
             opacity: 0.8;
         }
     </style>
-</head>
+</head>       
 
 <body>
 
 <div>
     <h1>ASCII-ART</h1>
     <br>
-
     <div class="carre">
-        <!-- FORM START -->
         <form action="#" method="post">
             <div class="content">
 
@@ -111,7 +129,7 @@
                 Generate
             </button>
         </form>
-        <!-- FORM END -->
+
     </div>
 </div>
 <br><br><br><br><br>
@@ -120,5 +138,4 @@
     </footer>
 
 </body>
-
 </html>
