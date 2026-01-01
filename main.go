@@ -1,12 +1,17 @@
 package main
 
 import (
+	"bytes"
 	"fmt"
 	"html/template"
 	"net/http"
 	"os"
 	"strings"
 )
+
+type Data struct {
+	Result string
+}
 
 func main() {
 	http.HandleFunc("/", Home)
@@ -17,13 +22,16 @@ func main() {
 
 func Home(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
-		http.Error(w, "bad request", 400)
+		http.Error(w, "bad request", http.StatusMethodNotAllowed)
+		return
 	}
 	if r.URL.Path != "/" {
-		http.Error(w, "ERROR: THAT NOT FOUND", 404)
+		http.Error(w, "ERROR: THAT NOT FOUND", http.StatusNotFound)
+		return
 	}
 	tmpl, err := template.ParseFiles("templates/index.html")
 	if err != nil {
+		http.Error(w, "internal sever: 500", http.StatusInternalServerError)
 		return
 	}
 	tmpl.Execute(w, nil)
@@ -31,36 +39,53 @@ func Home(w http.ResponseWriter, r *http.Request) {
 
 func ascii_art(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		http.Error(w, "bad reauest", 400)
+		http.Error(w, "bad reauest", http.StatusBadRequest)
+		return
 	}
 	if r.URL.Path != "/ascii-art" {
-		http.Error(w, "bad reauest", 400)
+		http.Error(w, "bad reauest", http.StatusBadRequest)
 		return
 	}
 	text := r.FormValue("text")
+	if len(text) > 1024{
+		http.Error(w, "bad request", http.StatusBadRequest)
+		return
+	}
+	if text == "" {
+		http.Error(w, "bad request", http.StatusBadRequest)
+		return
+	}
 	text = strings.ReplaceAll(text, "\r\n", "\n")
 	if !isValidASCII(text) {
-		http.Error(w, "internal sever: 500", 500)
+		http.Error(w, "bad request", http.StatusBadRequest)
 		return
 	}
 	banner := r.FormValue("banner")
+	if banner == "" {
+		http.Error(w, "bad request", http.StatusBadRequest)
+		return
+	}
+
 	bannerx, err := os.ReadFile("banners/" + banner + ".txt")
 	if err != nil {
-		
-		http.Error(w, "internal sever: 500", 500)
+		http.Error(w, "internal sever: 500", http.StatusInternalServerError)
 		return
 	}
 	result := generateAscii(text, bannerx)
-	res := strings.Join(result, "")
-	data := map[string]string{
-		"Result": res,
+	data := Data{
+		Result: result,
 	}
-	tmpl, err := template.ParseFiles("templates/index.html")
+	tmpl, err := template.ParseFiles("templates/result.html")
 	if err != nil {
-		http.Error(w, "template not found", 404)
+		http.Error(w, "template not found", http.StatusInternalServerError)
+		return
 	}
-	if err := tmpl.Execute(w, data); err != nil {
-		fmt.Println(err)
+	var buf bytes.Buffer
+	err1 := tmpl.Execute(&buf, data)
+	if err1 != nil {
 		http.Error(w, "INTERNAL SERVER ERROR", 500)
+		return
 	}
+	w.WriteHeader(200)
+	buf.WriteTo(w)
 }

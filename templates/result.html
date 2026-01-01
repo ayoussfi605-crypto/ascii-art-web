@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <style>
+        body {
+    background: #000000;
+    color: #e5e7eb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+h2 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+pre {
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+
+    background: black;
+    color: #22c55e;
+
+    overflow: auto;
+    white-space: pre;
+
+    font-size: 14px;
+    line-height: 1.2;
+}
+    </style>
+</head>
+<body>
+<div class="result-container">
+    <h2>ASCII Art Result</h2>
+    <pre>{{ .Result }}</pre>
+    <br>
+    <a href="/">⬅ Back</a>
+</div>
+
+</body>
+</html>

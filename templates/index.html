@@ -4,16 +4,94 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #e5e7eb;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+form {
+    background: #020617;
+    padding: 20px;
+    border-radius: 10px;
+    width: 400px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+label {
+    display: block;
+    margin: 10px 0 5px;
+    font-weight: bold;
+}
+.textareacontainer{
+    display: flex;
+    align-items: center;
+}
+textarea {
+    width: 100%;
+    height: 100px;
+    resize: none;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+
+}
+
+.option {
+    margin-top: 15px;
+}
+
+.radio-option {
+    display: block;
+    margin: 5px 0;
+}
+
+input[type="radio"] {
+    margin-right: 5px;
+}
+
+button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    background: #38bdf8;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #0ea5e9;
+}
+
+pre {
+    margin-top: 20px;
+    background: black;
+    color: #22c55e;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+    </style>
 </head>
 
 <body>
-    <form action="/ascii-art" method="POST">
-                    <label for="text">Enter text:</label>
-                    <textarea name="text" > </textarea>
-
-                    <label>Choose banner:</label>
+    <form action="/ascii-art" method="post">
+                    <label for="text" class ="Enter">Enter text:</label>
+                    <div class="textareacontainer">
+                    <textarea name="text" class = "text" maxlength="1024" required></textarea>
+                    </div>
+                    <label class="option">Choose banner:</label>
                         <label class="radio-option">
-                            <input type="radio" name="banner" value="standard"> standard</input>                  
+                            <input type="radio" name="banner" value="standard"> standard</input>                                
                         <label class="radio-option">
                             <label class="radio-option">
                             <input type="radio" name="banner" value="shadow"> shadow </input>
@@ -21,11 +99,9 @@
                             <label class="radio-option">
                             <input type="radio" name="banner" value="thinkertoy"> thinkertoy </input>
                             </label>
-                        <button type="submit" name = "submit">submit</button>
+                        <button type="submit" name = "submit" class = "submit">submit</button>
                      
     </form>
-    {{if .Result}}
-    <pre> {{ .Result }} </pre>
-    {{end}}
+    <!-- <pre> {{ .Result }} </pre> -->
 </body>
 </html>
