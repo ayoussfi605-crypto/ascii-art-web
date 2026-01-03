@@ -20,12 +20,10 @@ func generateAscii(input string, data []byte) string {
 			continue
 		}
 		for row := 1; row < 9; row++ {
-			// var line string
 			for _, ch := range text {
 				index := int(ch-32)*9 + row
 				if index < len(lines) {
 					result = append(result, lines[index])
-					// line += lines[index]
 				}
 			}
 			if !onlynewline {

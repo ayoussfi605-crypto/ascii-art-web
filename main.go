@@ -52,7 +52,7 @@ func ascii_art(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if text == "" {
-		http.Error(w, "bad request", http.StatusBadRequest)
+		http.Error(w, "bad request1", http.StatusBadRequest)
 		return
 	}
 	text = strings.ReplaceAll(text, "\r\n", "\n")
