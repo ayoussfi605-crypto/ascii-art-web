@@ -9,6 +9,8 @@ import (
 
 )
 
+// Ascii_art handles POST requests, validates the input text and banner,
+// generates the ASCII art result, and renders it using the result template.
 func Ascii_art(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)

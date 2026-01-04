@@ -5,7 +5,7 @@ import (
 )
 
 // generateAscii converts the input text into ASCII art using the provided banner data.
-// It handles multiple lines and prints the corresponding ASCII representation.
+// It handles multiple lines and return the corresponding ASCII representation.
 func GenerateAscii(input string, data []byte) string {
 	datastr := strings.ReplaceAll(string(data), "\r", "")
 	lines := strings.Split(datastr, "\n")

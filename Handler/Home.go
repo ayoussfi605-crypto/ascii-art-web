@@ -4,6 +4,7 @@ import (
 	"net/http"
 )
 
+// Home handles GET requests to the root path ("/") and serves the index.html page.
 func Home(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
