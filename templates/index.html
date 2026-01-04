@@ -7,22 +7,28 @@
 </head>
 
 <body>
+    <center> 
     <form action="/ascii-art" method="post">
                     <label for="text">Enter text:</label>
                     <div>
-                    <textarea name="text" maxlength="1024" placeholder="text limit is 1024 " required></textarea>
+                    <textarea rows="5" cols="30" name="text" maxlength="1024" placeholder="text limit is 1024 " required></textarea>
                     </div>
                     <label>Choose banner:</label>
+                    <br>
                         <label>
                             <input type="radio" name="banner" value="standard" checked> standard</input>                                
                         <label>
+                            <br>
                             <label>
                             <input type="radio" name="banner" value="shadow"> shadow </input>
                         </label>
+                        <br>
                             <label>
                             <input type="radio" name="banner" value="thinkertoy"> thinkertoy </input>
                             </label>
+                            <br>
                         <button type="submit" name = "submit">generate</button>
     </form>
+    </center>
 </body>
 </html>
