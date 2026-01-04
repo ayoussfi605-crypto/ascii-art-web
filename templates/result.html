@@ -1,64 +1,12 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Result</title>
-    <style>
-        *{
-            margin: 0%;
-            padding: 0%;
-        }
-        body {
-    background: #000000;
-    color: #e5e7eb;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-h2 {
-    padding: 25px;
-    text-align: center;
-    margin-bottom: 10px;
-}
-
-pre {
-    width: 100vw;
-    height: 100vh;
-    margin: 10px;
-    padding: 20px;
-    box-sizing: border-box;
-
-    background: black;
-    color: #05a3ff;
-
-    overflow: auto;
-    white-space: pre;
-
-    font-size: 14px;
-    line-height: 1.2;
-}
-.back{
-            display: flex;
-            color: rgb(247, 247, 247);
-            margin-top: 10px;
-            justify-content: center;
-            text-align: center;
-            background-color: #1765f5;
-            border: rgb(228, 227, 227);
-            border-radius: 10px;
-            padding: 15px 32px;
-            font-size: 16px;
-            cursor: pointer;
-            margin-top: 20px;
-            box-shadow: 0 6px 21px 0 rgba(241, 243, 240, 0.2), 0 5px 20px 0 rgba(236, 225, 225, 0.19); 
-
-}
-    </style>
+    <title>ascii-art-result</title>
 </head>
 <body>
-<div class="result-container">
+<div>
     <h2>ASCII Art Result</h2>
-    <pre>{{ .Result }}<a href="/"><button type="submit" class="back" >Back</button></a></pre>
+    <pre>{{.}}<a href="/"><button type="submit" class="back" >Back</button></a></pre>
 </div>
-
 </body>
 </html>
