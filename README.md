@@ -19,6 +19,11 @@ This project is a simple **Go web application** that generates **ASCII art** fro
 ```
 .
 ├── main.go
+├──Handler/
+│  ├── ascii_art.go
+│  ├── generateascii.go
+│  ├── Home.go
+│  └── validascii.go
 ├── go.mod
 ├── banners/
 │   ├── standard.txt
