@@ -117,12 +117,3 @@ The server responds with appropriate HTTP status codes:
 * Banner files must exist in the `banners/` directory
 * Template files must exist in the `templates/` directory
 * Server runs on port **8080** by default
-
----
-
-## License
-
-This project is for **educational purposes**.
-You may modify and use it freely.
-
----
