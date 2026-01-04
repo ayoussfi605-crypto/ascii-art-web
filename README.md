@@ -1,7 +1,3 @@
-Here’s a clean and clear **README.md** you can use for this project. You can copy-paste it directly into a `README.md` file.
-
----
-
 # ASCII Art Web Generator (Go)
 
 This project is a simple **Go web application** that generates **ASCII art** from user input text using selectable banner styles. It runs a local HTTP server and renders results using HTML templates.
