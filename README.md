@@ -126,12 +126,3 @@ This project is for **educational purposes**.
 You may modify and use it freely.
 
 ---
-
-If you want, I can also:
-
-* Add **example screenshots**
-* Write a **more advanced README**
-* Help you add **Docker support**
-* Improve **input validation or security**
-
-Just tell me 👍
